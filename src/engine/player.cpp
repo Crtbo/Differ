@@ -1,12 +1,11 @@
 #include "../../include/engine/player.hpp"
 #include "../../include/other/detect.hpp"
 #include "../../include/other/global.hpp"
+#include <algorithm>
 
 Player::Player() {
     mModifier = 1;
     mGrounded = false;
-    mSliding = false;
-    mPushBack = 0;
     mCoyoteTimer = 0;
     mJumpTimer = 0;
     mIdleAnimation.setFrames(0, 0, kTileSize, kTileSize * 2, 2, 30);
@@ -18,29 +17,23 @@ Player::Player() {
 void Player::handleEvent(SDL_Event &event) {
     const bool *keyStates = SDL_GetKeyboardState(nullptr);
     mModifier = keyStates[SDL_SCANCODE_LSHIFT] ? 2 : 1;
-    if (!mPushBack) {
-        if ((keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_D]) && (keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A]))
-            mVel.x = 0;
-        else if (keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A]) {
-            mVel.x = -kSpeed;
-            mFlipped = SDL_FLIP_NONE;
-        } else if (keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_D]) {
-            mVel.x = kSpeed;
-            mFlipped = SDL_FLIP_HORIZONTAL;
-        } else
-            mVel.x = 0;
-    }
+
+    if ((keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_D]) && (keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A]))
+        mVel.x = 0;
+    else if (keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A]) {
+        mVel.x = -kSpeed;
+        mFlipped = SDL_FLIP_NONE;
+    } else if (keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_D]) {
+        mVel.x = kSpeed;
+        mFlipped = SDL_FLIP_HORIZONTAL;
+    } else
+        mVel.x = 0;
 
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         switch (event.key.key) {
             case SDLK_SPACE:
-                if (mSliding && !mGrounded) {
-                    mPushBack = kGravity;
-                    mVel.x = keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A] ? -kJump / 2 : kJump / 2;
-                    mVel.y = kJump;
-                } else
-                    mJumpTimer = kJumpBuffer;
-                
+                mJumpTimer = kJumpBuffer;
+
         }
     } else if (event.type == SDL_EVENT_KEY_UP && event.key.repeat == 0) {
         switch (event.key.key) {
@@ -53,15 +46,16 @@ void Player::handleEvent(SDL_Event &event) {
 }
 
 void Player::logic(std::vector <Tile> &tiles) {
+    const bool *keyStates = SDL_GetKeyboardState(nullptr);
     int tileInd;
     mGrounded = false;
-    mSliding = false;
+    mOnWall = false;
 
     mPos.x += mVel.x * mModifier * gDeltaTime;
     setBoxPos();
     tileInd = checkSurface(mHitBox, tiles);
     if (tileInd != -1) {
-        mSliding = true;
+        mOnWall = true;
         mCoyoteTimer = kJumpBuffer;
         if (tiles[tileInd].getBox().x < mHitBox.x)
             mPos.x = tiles[tileInd].getBox().x + tiles[tileInd].getBox().w;
@@ -92,21 +86,28 @@ void Player::logic(std::vector <Tile> &tiles) {
     if (mJumpTimer > 0 && mCoyoteTimer > 0) {
         mGrounded = false;
         mVel.y = kJump;
+        if (mOnWall && (keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_D]))
+            mVel.x = -kWallPushBack;
+        else if (mOnWall && (keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A]))
+            mVel.x = kWallPushBack;
         mJumpTimer = 0;
         mCoyoteTimer = 0;
     }
     if (mJumpTimer > 0)
         mJumpTimer--;
     
-    mVel.y += kGravity;
-    if (mVel.y >= kMaxPull && !mSliding) 
-        mVel.y = kMaxPull;
-    else if (mVel.y >= kMaxPull / 3 && mSliding)
-        mVel.y = kMaxPull / 3;
+    if (mOnWall && (keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A] || keyStates[SDL_SCANCODE_D])) {
+        mCoyoteTimer = kJumpBuffer;
 
-    if (mPushBack) {
-        mPushBack--;
-        mVel.x = mVel.x > 0 ? mVel.x - kGravity : mVel.x + kGravity;
+        if (mVel.y >= 0)
+            mVel.y = std::min(int(mVel.y + kWallSlideSpeed), kMaxWallSlideSpeed);
+        else
+            mVel.y += kGravity;
+    } else {
+        mVel.y += kGravity;
+
+        if (mVel.y > kMaxPull)
+            mVel.y = kMaxPull;
     }
 
     if (mVel.x != 0 && mModifier == 1) {
@@ -120,7 +121,7 @@ void Player::logic(std::vector <Tile> &tiles) {
         mCurrentFrame = mIdleAnimation.getFrame();
     }  
     if (!mGrounded) mCurrentFrame = mAirFrame.mSrc;
-    if (mSliding && !mGrounded) mCurrentFrame = mSlideFrame.mSrc;
+    if (mOnWall && !mGrounded) mCurrentFrame = mSlideFrame.mSrc;
 }
 
 void Player::render(SDL_FRect &camera, Texture &texture) {

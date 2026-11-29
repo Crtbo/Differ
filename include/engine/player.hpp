@@ -16,9 +16,8 @@ class Player : public Entity
         Frame mAirFrame = {32, 0, kTileSize, kTileSize * 2};
         Frame mSlideFrame = {48, 0, kTileSize, kTileSize * 2};
         int mModifier;
-        int mPushBack;
         bool mGrounded;
-        bool mSliding;
+        bool mOnWall;
         int mCoyoteTimer;
         int mJumpTimer;
 
@@ -28,6 +27,9 @@ class Player : public Entity
         const int kGravity = 10;
         const int kMaxPull = 200;
         const int kSpeed = 100;
+        const int kWallSlideSpeed = 5;
+        const int kMaxWallSlideSpeed = 50;
+        const int kWallPushBack = 40;
 
     public:
         Player();
