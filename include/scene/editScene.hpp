@@ -11,7 +11,7 @@ class EditScene : public Scene {
         const int kViewportOffset = 18;
         int mMapWidth, mMapHeight;
         int mCurrentTileType;
-        bool mPlacing, mNaked;
+        bool mPlacing, mErasing, mNaked;
         Texture mTileTexture;
         Texture mCursorTexture;
         Texture mInfoTextTexture;

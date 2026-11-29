@@ -12,6 +12,7 @@ bool EditScene::enter() {
     mMapHeight = 50 * kTileSize;
     mCurrentTileType = kTileAir;
     mPlacing = false;
+    mErasing = false;
     mNaked = false;
     setTiles(mTiles, mMapWidth, mMapHeight, path);
     setTiles(mOverlay, mMapWidth, mMapHeight, "");
@@ -53,6 +54,11 @@ void EditScene::handleEvent(SDL_Event &event) {
     if (event.type == SDL_EVENT_MOUSE_BUTTON_UP && event.button.button == SDL_BUTTON_LEFT)
         mPlacing = false;
     
+    if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_RIGHT)
+        mErasing = true; 
+    if (event.type == SDL_EVENT_MOUSE_BUTTON_UP && event.button.button == SDL_BUTTON_RIGHT)
+        mErasing = false;
+    
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
             setNextScene(MenuScene::get());
@@ -82,6 +88,8 @@ void EditScene::logic() {
     if (SDL_GetMouseFocus()) {
         if (mPlacing)
             placeTile(mTiles, mCursor, mCamera, mCurrentTileType);
+        if (mErasing)
+            placeTile(mTiles, mCursor, mCamera, kTileAir);
     }
 
     mCamera.x += mCameraVel.x;
