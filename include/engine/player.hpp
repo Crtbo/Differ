@@ -36,6 +36,10 @@ class Player : public Entity
         void handleEvent(SDL_Event &);
         void logic(std::vector <Tile> &);
         void render(SDL_FRect &, Texture &);
+        void move(std::vector <Tile> &);
+        void jump();
+        void slide();
+        void animate();
         void setCamera(SDL_FRect &, int, int);
         void setPos(float, float) override;
         void setVel(float, float) override;

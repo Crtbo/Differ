@@ -46,7 +46,20 @@ void Player::handleEvent(SDL_Event &event) {
 }
 
 void Player::logic(std::vector <Tile> &tiles) {
-    const bool *keyStates = SDL_GetKeyboardState(nullptr);
+    move(tiles);
+    jump();
+    slide();
+    animate();
+}
+
+void Player::render(SDL_FRect &camera, Texture &texture) {
+    texture.render((int)mPos.x - camera.x, (int)mPos.y - camera.y, &mCurrentFrame, mFlipped);
+    // SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0x00, 0x00);
+    // SDL_FRect temp = {(int)mHitBox.x - camera.x, (int)mHitBox.y - camera.y, mHitBox.w, mHitBox.h};
+    // SDL_RenderRect(gRenderer, &temp);
+}
+
+void Player::move(std::vector <Tile> &tiles) {
     int tileInd;
 
     mPos.x += mVel.x * mModifier * gDeltaTime;
@@ -77,7 +90,10 @@ void Player::logic(std::vector <Tile> &tiles) {
         setBoxPos();
     } else 
         mGrounded = false;
-    }
+}
+
+void Player::jump() {
+    const bool *keyStates = SDL_GetKeyboardState(nullptr);
 
     if (mGrounded)
         mCoyoteTimer = kCoyote;
@@ -96,7 +112,11 @@ void Player::logic(std::vector <Tile> &tiles) {
     }
     if (mJumpTimer > 0)
         mJumpTimer--;
-    
+}
+
+void Player::slide() {
+    const bool *keyStates = SDL_GetKeyboardState(nullptr);
+
     if (mOnWall && (keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A] || keyStates[SDL_SCANCODE_D])) {
         mCoyoteTimer = kJumpBuffer;
 
@@ -110,7 +130,9 @@ void Player::logic(std::vector <Tile> &tiles) {
         if (mVel.y > kMaxPull)
             mVel.y = kMaxPull;
     }
+}
 
+void Player::animate() {
     if (mVel.x != 0 && mModifier == 1) {
         mWalkingAnimation.loop();
         mCurrentFrame = mWalkingAnimation.getFrame();
@@ -123,13 +145,6 @@ void Player::logic(std::vector <Tile> &tiles) {
     }  
     if (!mGrounded) mCurrentFrame = mAirFrame.mSrc;
     if (mOnWall && !mGrounded) mCurrentFrame = mSlideFrame.mSrc;
-}
-
-void Player::render(SDL_FRect &camera, Texture &texture) {
-    texture.render((int)mPos.x - camera.x, (int)mPos.y - camera.y, &mCurrentFrame, mFlipped);
-    // SDL_SetRenderDrawColor(gRenderer, 0xFF, 0xFF, 0x00, 0x00);
-    // SDL_FRect temp = {(int)mHitBox.x - camera.x, (int)mHitBox.y - camera.y, mHitBox.w, mHitBox.h};
-    // SDL_RenderRect(gRenderer, &temp);
 }
 
 void Player::setCamera(SDL_FRect &camera, int width, int height) {
