@@ -21,7 +21,7 @@ class Player : public Entity
         int mCoyoteTimer;
         int mJumpTimer;
 
-        const int kJump = -200;
+        const int kJump = -250;
         const int kJumpBuffer = 6;
         const int kCoyote = 10;
         const int kGravity = 10;
