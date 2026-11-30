@@ -48,8 +48,6 @@ void Player::handleEvent(SDL_Event &event) {
 void Player::logic(std::vector <Tile> &tiles) {
     const bool *keyStates = SDL_GetKeyboardState(nullptr);
     int tileInd;
-    mGrounded = false;
-    mOnWall = false;
 
     mPos.x += mVel.x * mModifier * gDeltaTime;
     setBoxPos();
@@ -62,7 +60,8 @@ void Player::logic(std::vector <Tile> &tiles) {
         else
             mPos.x = tiles[tileInd].getBox().x - mHitBox.w;
         setBoxPos();
-    }
+    } else 
+        mOnWall = false;
 
     mPos.y += mVel.y * gDeltaTime;
     setBoxPos();
@@ -76,6 +75,8 @@ void Player::logic(std::vector <Tile> &tiles) {
             mVel.y = 0;   
         }
         setBoxPos();
+    } else 
+        mGrounded = false;
     }
 
     if (mGrounded)
