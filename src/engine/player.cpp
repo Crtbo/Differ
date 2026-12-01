@@ -51,7 +51,6 @@ void Player::logic(std::vector <Tile> &tiles) {
     jump();
     slide();
     animate();
-    SDL_Log("Velocity x: %d y: %d; walled: %d, grounded: %d", mVel.x, mVel.y, mOnWall, mOnGround);
 }
 
 void Player::render(SDL_FRect &camera, Texture &texture) {
