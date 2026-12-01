@@ -16,7 +16,7 @@ class Player : public Entity
         Frame mAirFrame = {32, 0, kTileSize, kTileSize * 2};
         Frame mSlideFrame = {48, 0, kTileSize, kTileSize * 2};
         int mModifier;
-        bool mGrounded;
+        bool mOnGround;
         bool mOnWall;
         int mCoyoteTimer;
         int mJumpTimer;

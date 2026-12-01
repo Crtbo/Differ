@@ -5,7 +5,8 @@
 
 Player::Player() {
     mModifier = 1;
-    mGrounded = false;
+    mOnGround = false;
+    mOnWall = false;
     mCoyoteTimer = 0;
     mJumpTimer = 0;
     mIdleAnimation.setFrames(0, 0, kTileSize, kTileSize * 2, 2, 30);
@@ -38,7 +39,7 @@ void Player::handleEvent(SDL_Event &event) {
     } else if (event.type == SDL_EVENT_KEY_UP && event.key.repeat == 0) {
         switch (event.key.key) {
             case SDLK_SPACE:
-                if (!mGrounded && mVel.y <= -kGravity)
+                if (!mOnGround && mVel.y <= -kGravity)
                     mVel.y = mVel.y * 0.5;
                 mCoyoteTimer = 0;
         }
@@ -50,6 +51,7 @@ void Player::logic(std::vector <Tile> &tiles) {
     jump();
     slide();
     animate();
+    SDL_Log("Velocity x: %d y: %d; walled: %d, grounded: %d", mVel.x, mVel.y, mOnWall, mOnGround);
 }
 
 void Player::render(SDL_FRect &camera, Texture &texture) {
@@ -82,26 +84,26 @@ void Player::move(std::vector <Tile> &tiles) {
     if (tileInd != -1) {
         if (tiles[tileInd].getBox().y > mHitBox.y) {
             mPos.y = tiles[tileInd].getBox().y - mHitBox.h;
-            mGrounded = true;
+            mOnGround = true;
         } else {
             mPos.y = tiles[tileInd].getBox().y + tiles[tileInd].getBox().h;
             mVel.y = 0;   
         }
         setBoxPos();
-    } else 
-        mGrounded = false;
+    } else
+        mOnGround = false;
 }
 
 void Player::jump() {
     const bool *keyStates = SDL_GetKeyboardState(nullptr);
 
-    if (mGrounded)
+    if (mOnGround)
         mCoyoteTimer = kCoyote;
     else if (mCoyoteTimer > 0)
         mCoyoteTimer--;
 
     if (mJumpTimer > 0 && mCoyoteTimer > 0) {
-        mGrounded = false;
+        mOnGround = false;
         mVel.y = kJump;
         if (mOnWall && (keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_D]))
             mVel.x = -kWallPushBack;
@@ -143,8 +145,8 @@ void Player::animate() {
         mIdleAnimation.loop();
         mCurrentFrame = mIdleAnimation.getFrame();
     }  
-    if (!mGrounded) mCurrentFrame = mAirFrame.mSrc;
-    if (mOnWall && !mGrounded) mCurrentFrame = mSlideFrame.mSrc;
+    if (!mOnGround) mCurrentFrame = mAirFrame.mSrc;
+    if (mOnWall && !mOnGround) mCurrentFrame = mSlideFrame.mSrc;
 }
 
 void Player::setCamera(SDL_FRect &camera, int width, int height) {
