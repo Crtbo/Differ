@@ -1,4 +1,5 @@
 #include "../../include/scene/scene.hpp"
+#include "../../include/other/global.hpp"
 #include "../../include/scene/ExitScene.hpp"
 
 void setNextScene(Scene *newScene) {
@@ -20,6 +21,3 @@ bool changeScene() {
 
     return success;
 }
-
-Scene *gCurrentScene = nullptr;
-Scene *gNextScene = nullptr;

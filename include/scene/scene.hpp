@@ -14,6 +14,3 @@ class Scene {
 void setNextScene(Scene *);
 
 bool changeScene();
-
-extern Scene *gCurrentScene;
-extern Scene *gNextScene;
