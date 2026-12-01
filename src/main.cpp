@@ -8,7 +8,7 @@
 #include <ctime>
 #include <string>
 
-int main() {
+void initialize() {
     srand(time(nullptr));
     SDL_Init(SDL_INIT_VIDEO);
     SDL_CreateWindowAndRenderer("Differ", kScreenWidth * gScale, kScreenHeight * gScale, 0, &gWindow, &gRenderer);
@@ -19,6 +19,10 @@ int main() {
     std::string fontPath{"assets/fonts/PixelOperator-Bold.ttf"};
     gMainFont = TTF_OpenFont(fontPath.c_str(), 14);
     gTitleFont = TTF_OpenFont(fontPath.c_str(), 36);
+}
+
+int main() {
+    initialize();
     SDL_Event event;
     SDL_zero(event);
     Timer capTimer;
