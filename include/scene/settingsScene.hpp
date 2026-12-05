@@ -7,10 +7,6 @@
 class SettingsScene : public Scene {
     private:
         static SettingsScene sSettingsScene;
-        Texture mFaceTexture;
-        Texture mCurrentTexture;
-        Texture mTextResoultionTexture;
-        Texture mTextInfoTexture;
         Animation mFaceAnimation;
         std::stringstream varText;
 

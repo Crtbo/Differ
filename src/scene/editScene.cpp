@@ -7,7 +7,7 @@ bool EditScene::enter() {
     SDL_Color textColor = {0xFF, 0xFF, 0xFF, 0xFF};
     mTileTexture.loadFromFile("assets/images/tiles.png");
     mCursorTexture.loadFromFile("assets/images/cursor.png");
-    mInfoTextTexture.loadFromRenderedText(" - CURRENT TILE (scroll to change)", textColor, gMainFont);
+    mTextInfoTexture.loadFromRenderedText(" - CURRENT TILE (scroll to change)", textColor, gMainFont);
     mMapWidth = 61 * kTileSize;
     mMapHeight = 50 * kTileSize;
     mCurrentTileType = kTileAir;
@@ -25,9 +25,6 @@ bool EditScene::exit() {
     saveTiles(mTiles, mMapWidth, "assets/maps/test.map");
     mTiles.clear();
     mOverlay.clear();
-    mTileTexture.destroy();
-    mCursorTexture.destroy();
-    mInfoTextTexture.destroy();
 
     mMainViewport.y = 0;
     SDL_SetRenderViewport(gRenderer, &mMainViewport);
@@ -107,7 +104,7 @@ void EditScene::logic() {
 
 void EditScene::render() {
     SDL_SetRenderViewport(gRenderer, &mSideViewport);
-    mInfoTextTexture.render(17, 1);
+    mTextInfoTexture.render(17, 1);
     mTileTexture.render(1, 1, &gTileClips[mCurrentTileType]);
 
     if (SDL_GetMouseFocus()) // This is not good (two cursors for both viewports)

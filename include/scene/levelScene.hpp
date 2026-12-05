@@ -9,8 +9,6 @@
 class LevelScene : public Scene {
     private:
         int mMapWidth, mMapHeight;
-        Texture mPlayerTexture;
-        Texture mTileTexture;
         Player player;
         std::vector <Tile> mTiles;
         SDL_FRect mCamera = {0, 0, kScreenWidth, kScreenHeight};

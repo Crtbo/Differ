@@ -13,7 +13,6 @@ bool SettingsScene::enter() {
     SDL_Color textColor = {0xFF, 0xFF, 0xFF, 0xFF};
     varText << kScreenWidth * gScale << 'x' << kScreenHeight * gScale;
     mFaceTexture.loadFromFile("assets/images/face.png");
-    mCurrentTexture.loadFromFile("assets/images/pointer.png");
     mTextInfoTexture.loadFromRenderedText("Press UP or DOWN to change resolution", textColor, gMainFont);
     mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
     mFaceAnimation.setFrames(0, 0, 45, 67, 2, 20);
@@ -21,10 +20,6 @@ bool SettingsScene::enter() {
 }
     
 bool SettingsScene::exit() {
-    mFaceTexture.destroy();
-    mCurrentTexture.destroy();
-    mTextInfoTexture.destroy();
-    mTextResoultionTexture.destroy();
     varText.str("");
     return true;
 }

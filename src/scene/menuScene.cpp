@@ -27,19 +27,6 @@ bool MenuScene::enter() {
 }
     
 bool MenuScene::exit() {
-    mBackGroundTexture.destroy();
-    mAnimTexture.destroy();
-    mTitleTexture.destroy();
-    mPointerTexture.destroy();
-    mCool1Texture.destroy();
-    mCool2Texture.destroy();
-    mCool3Texture.destroy();
-    mCool4Texture.destroy();
-    mTextStartTexture.destroy();
-    mTextEditTexture.destroy();
-    mTextSettingsTexture.destroy();
-    mTextExitTexture.destroy();
-    mTextCopyrightTexture.destroy();
     return true;
 }
 

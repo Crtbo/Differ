@@ -18,8 +18,6 @@ bool LevelScene::enter() {
     
 bool LevelScene::exit() {
     mTiles.clear();
-    mPlayerTexture.destroy();
-    mTileTexture.destroy();
     return true;
 }
 

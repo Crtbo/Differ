@@ -12,9 +12,6 @@ class EditScene : public Scene {
         int mMapWidth, mMapHeight;
         int mCurrentTileType;
         bool mPlacing, mErasing, mNaked;
-        Texture mTileTexture;
-        Texture mCursorTexture;
-        Texture mInfoTextTexture;
         std::vector <Tile> mTiles;
         std::vector <Tile> mOverlay;
         SDL_FRect mCamera = {0, 0, kScreenWidth, kScreenHeight};

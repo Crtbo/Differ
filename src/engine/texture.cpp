@@ -9,7 +9,6 @@ Texture::Texture() {
 }
 
 bool Texture::loadFromFile(std::string path) {
-    destroy();
     SDL_Surface *loadedSurface = IMG_Load(path.c_str());
     
     if (loadedSurface == nullptr)
@@ -34,7 +33,6 @@ bool Texture::loadFromFile(std::string path) {
 }
 
 bool Texture::loadFromRenderedText(std::string textureText, SDL_Color textColor, TTF_Font *font) {
-    destroy();
     SDL_Surface* textSurface = TTF_RenderText_Solid(font, textureText.c_str(), textureText.length(), textColor); 
     
     if (textSurface == nullptr)
