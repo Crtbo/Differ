@@ -3,6 +3,25 @@
 #include <SDL3_image/SDL_image.h>
 
 Texture::Texture() {
+    SDL_Log("Created object!");
+    mTexture = nullptr;
+    mWidth = 0;
+    mHeight = 0;
+}
+
+Texture::Texture(Texture&& other) {
+    SDL_Log("Moved to object!");
+    mTexture = other.mTexture;
+    mWidth = other.mWidth;
+    mHeight = other.mHeight;
+    other.mTexture = nullptr;
+    other.mWidth = 0;
+    other.mHeight = 0;
+}
+
+Texture::~Texture() {
+    SDL_Log("Destroyed object!");
+    SDL_DestroyTexture(mTexture);
     mTexture = nullptr;
     mWidth = 0;
     mHeight = 0;

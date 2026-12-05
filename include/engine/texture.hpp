@@ -11,6 +11,8 @@ class Texture {
 
     public:
         Texture();
+        Texture(Texture&&);
+        ~Texture();
         bool loadFromFile(std::string);
         bool loadFromRenderedText(std::string, SDL_Color, TTF_Font *);
         void render(float, float, SDL_FRect *clip = nullptr, SDL_FlipMode flipMode = SDL_FLIP_NONE);
