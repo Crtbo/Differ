@@ -71,13 +71,6 @@ bool Texture::loadFromRenderedText(std::string textureText, SDL_Color textColor,
     return mTexture != nullptr;
 }
 
-void Texture::destroy() {
-    SDL_DestroyTexture(mTexture);
-    mTexture = nullptr;
-    mWidth = 0;
-    mHeight = 0;
-}
-
 void Texture::render(float x, float y, SDL_FRect *clip, SDL_FlipMode flipMode) {
     SDL_FRect dstRect = {x, y, (float)mWidth, (float)mHeight};
     
