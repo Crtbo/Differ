@@ -12,9 +12,9 @@ SettingsScene *SettingsScene::get() {
 bool SettingsScene::enter() {
     SDL_Color textColor = {0xFF, 0xFF, 0xFF, 0xFF};
     varText << kScreenWidth * gScale << 'x' << kScreenHeight * gScale;
-    mFaceTexture.loadFromFile("assets/images/face.png");
-    mTextInfoTexture.loadFromRenderedText("Press UP or DOWN to change resolution", textColor, gMainFont);
-    mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
+    // mFaceTexture.loadFromFile("assets/images/face.png");
+    // mTextInfoTexture.loadFromRenderedText("Press UP or DOWN to change resolution", textColor, gMainFont);
+    // mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
     mFaceAnimation.setFrames(0, 0, 45, 67, 2, 20);
     return true;
 }
@@ -37,7 +37,7 @@ void SettingsScene::handleEvent(SDL_Event &event) {
         varText.str("");
         varText << kScreenWidth * gScale << 'x' << kScreenHeight * gScale;
         SDL_Color textColor = {0xFF, 0xFF, 0xFF, 0xFF};
-        mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
+        // mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
         varText.clear();
     }
 }
@@ -48,9 +48,9 @@ void SettingsScene::logic() {
 
 void SettingsScene::render() {
     SDL_FRect frame = mFaceAnimation.getFrame();
-    mFaceTexture.render((kScreenWidth - mFaceTexture.getWidth() / 2) / 2, kScreenHeight - mFaceTexture.getHeight() - 1, &frame);
-    mTextInfoTexture.render((kScreenWidth - mTextInfoTexture.getWidth()) / 2, 60);
-    mTextResoultionTexture.render((kScreenWidth - mTextResoultionTexture.getWidth()) / 2, 30);
+    // mFaceTexture.render((kScreenWidth - mFaceTexture.getWidth() / 2) / 2, kScreenHeight - mFaceTexture.getHeight() - 1, &frame);
+    // mTextInfoTexture.render((kScreenWidth - mTextInfoTexture.getWidth()) / 2, 60);
+    // mTextResoultionTexture.render((kScreenWidth - mTextResoultionTexture.getWidth()) / 2, 30);
 }
 
 SettingsScene SettingsScene::sSettingsScene;

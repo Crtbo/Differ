@@ -7,11 +7,11 @@ bool LevelScene::enter() {
     std::string path = "assets/maps/test.map";
     mMapWidth = 61 * kTileSize;
     mMapHeight = 50 * kTileSize;
-    mPlayerTexture.loadFromFile("assets/images/player.png");
-    mTileTexture.loadFromFile("assets/images/tiles.png");
+    // mPlayerTexture.loadFromFile("assets/images/player.png");
+    // mTileTexture.loadFromFile("assets/images/tiles.png");
     player.setPos(8 * kTileSize, 6 * kTileSize);
     player.setVel(0, 0);
-    player.setBoxSize(mPlayerTexture.getWidth(), mPlayerTexture.getHeight());
+    // player.setBoxSize(mPlayerTexture.getWidth(), mPlayerTexture.getHeight());
     setTiles(mTiles, mMapWidth, mMapHeight, path);
     return true;
 }
@@ -35,10 +35,10 @@ void LevelScene::logic() {
 }
 
 void LevelScene::render() {
-    for (int i = 0; i < mTiles.size(); i++)
-        mTiles[i].render(mCamera, mTileTexture);
+    //for (int i = 0; i < mTiles.size(); i++)
+    //    mTiles[i].render(mCamera, mTileTexture);
 
-    player.render(mCamera, mPlayerTexture);
+    //player.render(mCamera, mPlayerTexture);
 }
 
 LevelScene::LevelScene() {}
