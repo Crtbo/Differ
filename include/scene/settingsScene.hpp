@@ -6,17 +6,17 @@
 
 class SettingsScene : public Scene {
     private:
-        static SettingsScene sSettingsScene;
+        Texture mFaceTexture;
+        Texture mCurrentTexture;
+        Texture mTextResoultionTexture;
+        Texture mTextInfoTexture;
         Animation mFaceAnimation;
         std::stringstream varText;
 
-        SettingsScene();
-
     public:
-        static SettingsScene *get();
-        bool enter() override;
-        bool exit() override;
-        void handleEvent(SDL_Event &) override;
-        void logic() override;
+        SettingsScene();
+        ~SettingsScene();
+        void handleEvent(SDL_Event&, Scene*) override;
+        void logic(bool&) override;
         void render() override;
 };

@@ -1,33 +1,25 @@
 #include "../../include/scene/settingsScene.hpp"
-#include "../../include/scene/menuScene.hpp"
-#include "../../include/other/const.hpp"
 #include "../../include/other/global.hpp"
 
-SettingsScene::SettingsScene() {}
-
-SettingsScene *SettingsScene::get() {
-    return &sSettingsScene;
-}
-
-bool SettingsScene::enter() {
+SettingsScene::SettingsScene() {
+    SDL_Log("Created Settings Scene!");
     SDL_Color textColor = {0xFF, 0xFF, 0xFF, 0xFF};
     varText << kScreenWidth * gScale << 'x' << kScreenHeight * gScale;
-    // mFaceTexture.loadFromFile("assets/images/face.png");
-    // mTextInfoTexture.loadFromRenderedText("Press UP or DOWN to change resolution", textColor, gMainFont);
-    // mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
+    mFaceTexture.loadFromFile("assets/images/face.png");
+    mTextInfoTexture.loadFromRenderedText("Press UP or DOWN to change resolution", textColor, gMainFont);
+    mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
     mFaceAnimation.setFrames(0, 0, 45, 67, 2, 20);
-    return true;
 }
     
-bool SettingsScene::exit() {
+SettingsScene::~SettingsScene() {
+    SDL_Log("Destroyed Settings Scene!");
     varText.str("");
-    return true;
 }
 
-void SettingsScene::handleEvent(SDL_Event &event) {
+void SettingsScene::handleEvent(SDL_Event& event, Scene* currentScene) {
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
-            setNextScene(MenuScene::get());
+            changeScene(currentScene, kMenuScene);
         if (event.key.key == SDLK_UP && gScale < 4)
             gScale++;
         if (event.key.key == SDLK_DOWN && gScale > 1)
@@ -37,20 +29,18 @@ void SettingsScene::handleEvent(SDL_Event &event) {
         varText.str("");
         varText << kScreenWidth * gScale << 'x' << kScreenHeight * gScale;
         SDL_Color textColor = {0xFF, 0xFF, 0xFF, 0xFF};
-        // mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
+        mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
         varText.clear();
     }
 }
 
-void SettingsScene::logic() {
+void SettingsScene::logic(bool& currentScene) {
     mFaceAnimation.loop();
 }
 
 void SettingsScene::render() {
     SDL_FRect frame = mFaceAnimation.getFrame();
-    // mFaceTexture.render((kScreenWidth - mFaceTexture.getWidth() / 2) / 2, kScreenHeight - mFaceTexture.getHeight() - 1, &frame);
-    // mTextInfoTexture.render((kScreenWidth - mTextInfoTexture.getWidth()) / 2, 60);
-    // mTextResoultionTexture.render((kScreenWidth - mTextResoultionTexture.getWidth()) / 2, 30);
+    mFaceTexture.render((kScreenWidth - mFaceTexture.getWidth() / 2) / 2, kScreenHeight - mFaceTexture.getHeight() - 1, &frame);
+    mTextInfoTexture.render((kScreenWidth - mTextInfoTexture.getWidth()) / 2, 60);
+    mTextResoultionTexture.render((kScreenWidth - mTextResoultionTexture.getWidth()) / 2, 30);
 }
-
-SettingsScene SettingsScene::sSettingsScene;

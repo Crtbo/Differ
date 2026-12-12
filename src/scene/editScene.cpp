@@ -1,13 +1,13 @@
 #include "../../include/scene/editScene.hpp"
-#include "../../include/scene/menuScene.hpp"
 #include "../../include/other/global.hpp"
 
-bool EditScene::enter() {
+EditScene::EditScene() {
+    SDL_Log("Created Edit Scene!");
     std::string path = "assets/maps/test.map";
     SDL_Color textColor = {0xFF, 0xFF, 0xFF, 0xFF};
-    // mTileTexture.loadFromFile("assets/images/tiles.png");
-    // mCursorTexture.loadFromFile("assets/images/cursor.png");
-    // mTextInfoTexture.loadFromRenderedText(" - CURRENT TILE (scroll to change)", textColor, gMainFont);
+    mTileTexture.loadFromFile("assets/images/tiles.png");
+    mCursorTexture.loadFromFile("assets/images/cursor.png");
+    mTextInfoTexture.loadFromRenderedText(" - CURRENT TILE (scroll to change)", textColor, gMainFont);
     mMapWidth = 61 * kTileSize;
     mMapHeight = 50 * kTileSize;
     mCurrentTileType = kTileAir;
@@ -18,20 +18,19 @@ bool EditScene::enter() {
     setTiles(mOverlay, mMapWidth, mMapHeight, "");
     mMainViewport.y = kViewportOffset;
     mCameraVel = {0, 0};
-    return true;
 }
     
-bool EditScene::exit() {
+EditScene::~EditScene() {
+    SDL_Log("Destroyed Edit Scene!");
     saveTiles(mTiles, mMapWidth, "assets/maps/test.map");
     mTiles.clear();
     mOverlay.clear();
 
     mMainViewport.y = 0;
     SDL_SetRenderViewport(gRenderer, &mMainViewport);
-    return true;
 }
 
-void EditScene::handleEvent(SDL_Event &event) {
+void EditScene::handleEvent(SDL_Event& event, Scene* currentScene) {
     if (event.type == SDL_EVENT_MOUSE_MOTION) {
 		mCursor.x = event.motion.x / gScale; // DIVIDE BY SCREEN SCALE AMOUNT
 		mCursor.y = event.motion.y / gScale - kViewportOffset;
@@ -58,7 +57,7 @@ void EditScene::handleEvent(SDL_Event &event) {
     
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
-            setNextScene(MenuScene::get());
+            changeScene(currentScene, kMenuScene);
         if (event.key.key == SDLK_SPACE)
             mNaked = !mNaked;
         if (event.key.key == SDLK_LEFT || event.key.key == SDLK_A)
@@ -81,7 +80,7 @@ void EditScene::handleEvent(SDL_Event &event) {
     }
 }
 
-void EditScene::logic() {
+void EditScene::logic(bool& running) {
     if (SDL_GetMouseFocus()) {
         if (mPlacing)
             placeTile(mTiles, mCursor, mCamera, mCurrentTileType);
@@ -104,28 +103,20 @@ void EditScene::logic() {
 
 void EditScene::render() {
     SDL_SetRenderViewport(gRenderer, &mSideViewport);
-    // mTextInfoTexture.render(17, 1);
-    // mTileTexture.render(1, 1, &gTileClips[mCurrentTileType]);
+    mTextInfoTexture.render(17, 1);
+    mTileTexture.render(1, 1, &gTileClips[mCurrentTileType]);
 
-    // if (SDL_GetMouseFocus()) // This is not good (two cursors for both viewports)
-    //     mCursorTexture.render(mCursor.x - mCursorTexture.getWidth() / 2, mCursor.y - mCursorTexture.getHeight() / 2 + kViewportOffset);
+    if (SDL_GetMouseFocus()) // This is not good (two cursors for both viewports)
+        mCursorTexture.render(mCursor.x - mCursorTexture.getWidth() / 2, mCursor.y - mCursorTexture.getHeight() / 2 + kViewportOffset);
 
     SDL_SetRenderViewport(gRenderer, &mMainViewport);
-    //for (int i = 0; i < mTiles.size(); i++)
-    //    mTiles[i].render(mCamera, mTileTexture);
+    for (int i = 0; i < mTiles.size(); i++)
+        mTiles[i].render(mCamera, mTileTexture);
 
-    //if (!mNaked)
-    //    for (int i = 0; i < mOverlay.size(); i++)
-    //        mOverlay[i].render(mCamera, mTileTexture);
-    //
-    //if (SDL_GetMouseFocus())
-    //    mCursorTexture.render(mCursor.x - mCursorTexture.getWidth() / 2, mCursor.y - mCursorTexture.getHeight() / 2);
+    if (!mNaked)
+        for (int i = 0; i < mOverlay.size(); i++)
+            mOverlay[i].render(mCamera, mTileTexture);
+    
+    if (SDL_GetMouseFocus())
+        mCursorTexture.render(mCursor.x - mCursorTexture.getWidth() / 2, mCursor.y - mCursorTexture.getHeight() / 2);
 }
-
-EditScene::EditScene() {}
-
-EditScene *EditScene::get() {
-    return &sEditScene;
-}
-
-EditScene EditScene::sEditScene;
