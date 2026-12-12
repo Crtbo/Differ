@@ -1,16 +1,11 @@
 #pragma once
 #include <SDL3/SDL.h>
+#include "../../include/other/const.hpp"
 
-class Scene {
-    public:
-        virtual bool enter() = 0;
-        virtual bool exit() = 0;
-        virtual void handleEvent(SDL_Event &) = 0;
-        virtual void logic() = 0;
-        virtual void render() = 0;
-        virtual ~Scene() = default;
+struct Scene {
+    virtual void handleEvent(SDL_Event&, Scene*) = 0;
+    virtual void logic(bool&) = 0;
+    virtual void render() = 0;
 };
 
-void setNextScene(Scene *);
-
-bool changeScene();
+void changeScene(Scene*, int);

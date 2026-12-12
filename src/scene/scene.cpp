@@ -1,23 +1,29 @@
 #include "../../include/scene/scene.hpp"
-#include "../../include/other/global.hpp"
+#include "../../include/scene/EditScene.hpp"
 #include "../../include/scene/ExitScene.hpp"
+#include "../../include/scene/levelScene.hpp"
+#include "../../include/scene/menuScene.hpp"
+#include "../../include/scene/settingsScene.hpp"
+#include "../../include/other/const.hpp"
 
-void setNextScene(Scene *newScene) {
-    if (gNextScene != ExitScene::get())
-        gNextScene = newScene;
-}
-
-bool changeScene() {
-    bool success = true;
-
-    if (gNextScene != nullptr)
-    {
-        success = gCurrentScene->exit() && success;
-        success = gNextScene->enter() && success;
-
-        gCurrentScene = gNextScene;
-        gNextScene = nullptr;
+void changeScene(Scene* currentScene, int sceneID) {  
+    switch (sceneID) {
+        case kExitScene:
+            *currentScene = ExitScene();
+            break;
+        case kMenuScene:
+            *currentScene = MenuScene();
+            break;
+        case kLevelScene:
+            *currentScene = LevelScene();
+            break;
+        case kEditScene:
+            *currentScene = EditScene();
+            break;
+        case kSettingsScene:
+            *currentScene = SettingsScene();
+            break;
+        default:
+            *currentScene = ExitScene();
     }
-
-    return success;
 }
