@@ -28,10 +28,11 @@ int main() {
     Timer capTimer;
     Scene* currentScene = new MenuScene();
 
+    bool running = true;
     int lastTick = 0;
     int currentTick = 0;
     const float capDelta = 1.f / 30;
-    
+
     while (running) {
         capTimer.start();
 

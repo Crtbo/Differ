@@ -3,7 +3,7 @@
 #include <SDL3_image/SDL_image.h>
 
 Texture::Texture() {
-    SDL_Log("Created object!");
+    SDL_Log("Created texture!");
     mTexture = nullptr;
     mWidth = 0;
     mHeight = 0;
@@ -20,7 +20,7 @@ Texture::Texture(Texture&& other) {
 }
 
 Texture::~Texture() {
-    SDL_Log("Destroyed object!");
+    SDL_Log("Destroyed texture!");
     SDL_DestroyTexture(mTexture);
     mTexture = nullptr;
     mWidth = 0;
