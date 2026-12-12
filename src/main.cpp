@@ -26,6 +26,7 @@ int main() {
     SDL_Event event;
     SDL_zero(event);
     Timer capTimer;
+    Scene* currentScene = new MenuScene();
 
     int lastTick = 0;
     int currentTick = 0;
@@ -41,10 +42,10 @@ int main() {
         capTimer.start();
 
         while (SDL_PollEvent(&event) == true) {
-            gCurrentScene->handleEvent(event);
+            currentScene->handleEvent(event, currentScene);
 
             if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
-                setNextScene(ExitScene::get());
+                changeScene(currentScene, kExitScene);
         }
 
         lastTick = currentTick;
@@ -54,17 +55,13 @@ int main() {
         if (gDeltaTime > capDelta)
             gDeltaTime = capDelta;
         
-        gCurrentScene->logic();
-
-        if (changeScene() == false) {
-            gCurrentScene->exit();
-            gCurrentScene = ExitScene::get();
-        }
+        currentScene->logic(running);
         
         SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0xFF);
         SDL_RenderClear(gRenderer);
-        gCurrentScene->render();
+        currentScene->render();
         SDL_RenderPresent(gRenderer);
+        
 
         constexpr Uint64 nsPerFrame = 1000000000 / kScreenFps; 
         Uint64 frameNs = capTimer.getTicksNS();

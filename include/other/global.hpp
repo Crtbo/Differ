@@ -9,8 +9,5 @@ extern TTF_Font *gMainFont;
 extern TTF_Font *gTitleFont;
 extern SDL_FRect gTileClips[];
 
-extern Scene *gCurrentScene;
-extern Scene *gNextScene;
-
 extern int gScale;
 extern float gDeltaTime;
