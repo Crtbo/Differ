@@ -32,13 +32,7 @@ int main() {
     int currentTick = 0;
     const float capDelta = 1.f / 30;
     
-    gCurrentScene = MenuScene::get();
-    if (gCurrentScene->enter() == false) {
-        gCurrentScene->exit();
-        gCurrentScene = ExitScene::get();
-    }
-
-    while (gCurrentScene != ExitScene::get()) {
+    while (running) {
         capTimer.start();
 
         while (SDL_PollEvent(&event) == true) {
@@ -67,5 +61,21 @@ int main() {
         Uint64 frameNs = capTimer.getTicksNS();
         if (frameNs < nsPerFrame) SDL_DelayNS(nsPerFrame - frameNs);
     }
+
+    delete currentScene;
+    currentScene = nullptr;
+
+    TTF_CloseFont(gMainFont);
+    gMainFont = nullptr;
+    TTF_CloseFont(gTitleFont);
+    gTitleFont = nullptr;
+
+    SDL_DestroyRenderer(gRenderer);
+    gRenderer = nullptr;
+    SDL_DestroyWindow(gWindow);
+    gWindow = nullptr;
+
+    TTF_Quit();
+    SDL_Quit();
     return 0;
 }
