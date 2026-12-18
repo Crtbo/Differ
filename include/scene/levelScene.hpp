@@ -18,7 +18,7 @@ class LevelScene : public Scene {
     public:
         LevelScene();
         ~LevelScene();
-        void handleEvent(SDL_Event&, Scene*) override;
+        bool handleEvent(SDL_Event&, int&) override;
         void logic(bool&) override;
         void render() override;
 };

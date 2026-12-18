@@ -30,7 +30,7 @@ EditScene::~EditScene() {
     SDL_SetRenderViewport(gRenderer, &mMainViewport);
 }
 
-void EditScene::handleEvent(SDL_Event& event, Scene* currentScene) {
+bool EditScene::handleEvent(SDL_Event& event, int& currentSceneID) {
     if (event.type == SDL_EVENT_MOUSE_MOTION) {
 		mCursor.x = event.motion.x / gScale; // DIVIDE BY SCREEN SCALE AMOUNT
 		mCursor.y = event.motion.y / gScale - kViewportOffset;
@@ -57,7 +57,7 @@ void EditScene::handleEvent(SDL_Event& event, Scene* currentScene) {
     
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
-            changeScene(currentScene, kMenuScene);
+            currentSceneID = kMenuScene;
         if (event.key.key == SDLK_SPACE)
             mNaked = !mNaked;
         if (event.key.key == SDLK_LEFT || event.key.key == SDLK_A)
@@ -78,6 +78,8 @@ void EditScene::handleEvent(SDL_Event& event, Scene* currentScene) {
         if (event.key.key == SDLK_DOWN || event.key.key == SDLK_S)
             mCameraVel.y -= kSpeed;
     }
+
+    return true;
 }
 
 void EditScene::logic(bool& running) {

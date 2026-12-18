@@ -5,7 +5,7 @@ class ExitScene : public Scene {
     public:
         ExitScene();
         ~ExitScene();
-        void handleEvent(SDL_Event&, Scene*) override;
+        bool handleEvent(SDL_Event&, int&) override;
         void logic(bool&) override;
         void render() override;
 };

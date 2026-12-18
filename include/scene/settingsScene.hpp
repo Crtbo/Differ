@@ -16,7 +16,7 @@ class SettingsScene : public Scene {
     public:
         SettingsScene();
         ~SettingsScene();
-        void handleEvent(SDL_Event&, Scene*) override;
+        bool handleEvent(SDL_Event&, int&) override;
         void logic(bool&) override;
         void render() override;
 };

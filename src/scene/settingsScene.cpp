@@ -16,10 +16,10 @@ SettingsScene::~SettingsScene() {
     varText.str("");
 }
 
-void SettingsScene::handleEvent(SDL_Event& event, Scene* currentScene) {
+bool SettingsScene::handleEvent(SDL_Event& event, int& currentSceneID) {
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
-            changeScene(currentScene, kMenuScene);
+            currentSceneID = kMenuScene;
         if (event.key.key == SDLK_UP && gScale < 4)
             gScale++;
         if (event.key.key == SDLK_DOWN && gScale > 1)
@@ -32,6 +32,8 @@ void SettingsScene::handleEvent(SDL_Event& event, Scene* currentScene) {
         mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
         varText.clear();
     }
+
+    return true;
 }
 
 void SettingsScene::logic(bool& currentScene) {

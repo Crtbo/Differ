@@ -20,12 +20,14 @@ LevelScene::~LevelScene() {
     mTiles.clear();
 }
 
-void LevelScene::handleEvent(SDL_Event& event, Scene* currentScene) {
+bool LevelScene::handleEvent(SDL_Event& event, int& currentSceneID) {
     player.handleEvent(event);
 
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0)
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
-            changeScene(currentScene, kMenuScene);
+            currentSceneID = kMenuScene;
+
+    return true;
 }
 
 void LevelScene::logic(bool& running) {
