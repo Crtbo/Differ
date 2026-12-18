@@ -30,7 +30,7 @@ int main() {
     int sceneIDCurr, sceneIDPrev;
     sceneIDCurr = kMenuSceneID;
     sceneIDPrev = sceneIDCurr;
-
+    
     int lastTick = 0;
     int currentTick = 0;
     const float capDelta = 1.f / 30;
@@ -39,28 +39,9 @@ int main() {
         capTimer.start();
 
         while (SDL_PollEvent(&event) == true) {
-            if (currentScene.handleEvent(event, currentSceneID) && currentSceneID != previousSceneID) {
-                switch (currentSceneID) {
-                    case kExitScene:
-                        currentScene.emplace<ExitScene>();
-                        break;
-                    case kMenuScene:
-                        currentScene.emplace<MenuScene>();
-                        break;
-                    case kLevelScene:
-                        currentScene.emplace<LevelScene>();
-                        break;
-                    case kEditScene:
-                        currentScene.emplace<EditScene>();
-                        break;
-                    case kSettingsScene:
-                        currentScene.emplace<SettingsScene>();
-                        break;
-                    default:
-                        currentScene.emplace<ExitScene>();
-                }
-
-                previousSceneID = currentSceneID;
+            currentScene.getScene(sceneIDCurr).handleEvent(event, sceneIDCurr);
+            if (sceneIDCurr != sceneIDPrev) {
+                sceneIDPrev = sceneIDCurr;
             }
 
             if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
@@ -74,11 +55,11 @@ int main() {
         if (gDeltaTime > capDelta)
             gDeltaTime = capDelta;
         
-        currentScene.logic(running);
+        currentScene.getScene(sceneIDCurr).logic(running);
         
         SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0xFF);
         SDL_RenderClear(gRenderer);
-        currentScene.render();
+        currentScene.getScene(sceneIDCurr).render();
         SDL_RenderPresent(gRenderer);
         
         constexpr Uint64 nsPerFrame = 1000000000 / kScreenFps; 

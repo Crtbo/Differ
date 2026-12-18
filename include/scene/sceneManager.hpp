@@ -1,9 +1,18 @@
 #pragma once
-#include "../../include/scene/EditScene.hpp"
-#include "../../include/scene/ExitScene.hpp"
-#include "../../include/scene/levelScene.hpp"
-#include "../../include/scene/menuScene.hpp"
-#include "../../include/scene/settingsScene.hpp"
-#include <variant>
+#include "EditScene.hpp"
+#include "ExitScene.hpp"
+#include "levelScene.hpp"
+#include "menuScene.hpp"
+#include "settingsScene.hpp"
 
-typedef std::variant<EditScene, ExitScene, LevelScene, MenuScene, SettingsScene> SceneManager;
+class SceneManager {
+    private:
+        EditScene edit; 
+        ExitScene exit; 
+        LevelScene level; 
+        MenuScene menu; 
+        SettingsScene settings;
+
+    public:
+        Scene& getScene(int);
+};
