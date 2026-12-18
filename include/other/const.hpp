@@ -23,8 +23,8 @@ const int kTileDownRight = 11;
 const int kTileRob1 = 12;
 const int kTileRob2 = 13;
 
-const int kExitScene = -1;
-const int kMenuScene = 0;
-const int kLevelScene = 2;
-const int kEditScene = 3;
-const int kSettingsScene = 4;
+const int kExitSceneID = -1;
+const int kMenuSceneID = 0;
+const int kLevelSceneID = 2;
+const int kEditSceneID = 3;
+const int kSettingsSceneID = 4;

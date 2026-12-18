@@ -24,14 +24,14 @@ MenuScene::MenuScene() {
     
 MenuScene::~MenuScene() {SDL_Log("Destroyed Menu Scene!");}
 
-bool MenuScene::handleEvent(SDL_Event& event, int& currentSceneID) {
+bool MenuScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_RETURN || event.key.key == SDLK_Z || event.key.key == SDLK_Y)
             switch (mCurrentPoint) {
-                case 0: currentSceneID = kLevelScene; break;
-                case 1: currentSceneID = kEditScene; break;
-                case 2: currentSceneID = kSettingsScene; break;
-                case 3: currentSceneID = kExitScene;
+                case 0: sceneIDCurr = kLevelSceneID; break;
+                case 1: sceneIDCurr = kEditSceneID; break;
+                case 2: sceneIDCurr = kSettingsSceneID; break;
+                case 3: sceneIDCurr = kExitSceneID;
             }
         if (event.key.key == SDLK_DOWN || event.key.key == SDLK_S)
             mCurrentPoint = (mCurrentPoint + 1) % 4;

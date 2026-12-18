@@ -16,10 +16,10 @@ SettingsScene::~SettingsScene() {
     varText.str("");
 }
 
-bool SettingsScene::handleEvent(SDL_Event& event, int& currentSceneID) {
+bool SettingsScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
-            currentSceneID = kMenuScene;
+            sceneIDCurr = kMenuSceneID;
         if (event.key.key == SDLK_UP && gScale < 4)
             gScale++;
         if (event.key.key == SDLK_DOWN && gScale > 1)

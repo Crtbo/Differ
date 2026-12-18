@@ -25,14 +25,11 @@ int main() {
     SDL_Event event;
     SDL_zero(event);
     Timer capTimer;
-    SceneManager currentScene;
-    int currentSceneID;
-    int previousSceneID;
     bool running = true;
-    currentScene.emplace<MenuScene>();
-    currentSceneID = kMenuScene;
-    previousSceneID = currentSceneID;
-    std::visit([&](Scene& scene){scene.handleEvent(event, currentSceneID); scene.logic(running); scene.render();}, currentScene);
+    SceneManager currentScene;
+    int sceneIDCurr, sceneIDPrev;
+    sceneIDCurr = kMenuSceneID;
+    sceneIDPrev = sceneIDCurr;
 
     int lastTick = 0;
     int currentTick = 0;

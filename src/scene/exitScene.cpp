@@ -4,7 +4,7 @@ ExitScene::ExitScene() {SDL_Log("Created Exit Scene!");}
 
 ExitScene::~ExitScene() {SDL_Log("Destroyed Exit Scene!");}
 
-bool ExitScene::handleEvent(SDL_Event& event, int& currentSceneID) {
+bool ExitScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     return true;
 }
 
