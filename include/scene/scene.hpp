@@ -4,9 +4,7 @@
 
 class Scene {
     public:
-        virtual void handleEvent(SDL_Event&, Scene*) = 0;
+        virtual bool handleEvent(SDL_Event&, int&) = 0;
         virtual void logic(bool&) = 0;
         virtual void render() = 0;
 };
-
-void changeScene(Scene*, int);

@@ -1,8 +1,7 @@
 #include "../include/other/const.hpp"
 #include "../include/other/global.hpp"
 #include "../include/other/timer.hpp"
-#include "../include/scene/exitScene.hpp"
-#include "../include/scene/menuScene.hpp"
+#include "../include/scene/sceneManager.hpp"
 #include <SDL3_image/SDL_image.h>
 #include <cstdlib>
 #include <ctime>
@@ -26,9 +25,15 @@ int main() {
     SDL_Event event;
     SDL_zero(event);
     Timer capTimer;
-    Scene* currentScene = new MenuScene();
-
+    SceneManager currentScene;
+    int currentSceneID;
+    int previousSceneID;
     bool running = true;
+    currentScene.emplace<MenuScene>();
+    currentSceneID = kMenuScene;
+    previousSceneID = currentSceneID;
+    std::visit([&](Scene& scene){scene.handleEvent(event, currentSceneID); scene.logic(running); scene.render();}, currentScene);
+
     int lastTick = 0;
     int currentTick = 0;
     const float capDelta = 1.f / 30;
@@ -37,7 +42,29 @@ int main() {
         capTimer.start();
 
         while (SDL_PollEvent(&event) == true) {
-            currentScene->handleEvent(event, currentScene);
+            if (currentScene.handleEvent(event, currentSceneID) && currentSceneID != previousSceneID) {
+                switch (currentSceneID) {
+                    case kExitScene:
+                        currentScene.emplace<ExitScene>();
+                        break;
+                    case kMenuScene:
+                        currentScene.emplace<MenuScene>();
+                        break;
+                    case kLevelScene:
+                        currentScene.emplace<LevelScene>();
+                        break;
+                    case kEditScene:
+                        currentScene.emplace<EditScene>();
+                        break;
+                    case kSettingsScene:
+                        currentScene.emplace<SettingsScene>();
+                        break;
+                    default:
+                        currentScene.emplace<ExitScene>();
+                }
+
+                previousSceneID = currentSceneID;
+            }
 
             if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
                 running = false;
@@ -50,21 +77,17 @@ int main() {
         if (gDeltaTime > capDelta)
             gDeltaTime = capDelta;
         
-        currentScene->logic(running);
+        currentScene.logic(running);
         
         SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0xFF);
         SDL_RenderClear(gRenderer);
-        currentScene->render();
+        currentScene.render();
         SDL_RenderPresent(gRenderer);
         
-
         constexpr Uint64 nsPerFrame = 1000000000 / kScreenFps; 
         Uint64 frameNs = capTimer.getTicksNS();
         if (frameNs < nsPerFrame) SDL_DelayNS(nsPerFrame - frameNs);
     }
-
-    delete currentScene;
-    currentScene = nullptr;
 
     TTF_CloseFont(gMainFont);
     gMainFont = nullptr;
