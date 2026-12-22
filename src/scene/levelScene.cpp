@@ -33,7 +33,7 @@ void LevelScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
             sceneIDCurr = kMenuSceneID;
 }
 
-void LevelScene::logic(bool& running) {
+void LevelScene::logic() {
     player.logic(mTiles);
     player.setCamera(mCamera, mMapWidth, mMapHeight);
 }

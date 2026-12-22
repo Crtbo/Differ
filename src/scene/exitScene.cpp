@@ -10,6 +10,6 @@ void ExitScene::exit() {}
 
 void ExitScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {}
 
-void ExitScene::logic(bool& running) {}
+void ExitScene::logic() {}
 
 void ExitScene::render() {}

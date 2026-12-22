@@ -8,6 +8,6 @@ class ExitScene : public Scene {
         void enter() override;
         void exit() override;
         void handleEvent(SDL_Event&, int&) override;
-        void logic(bool&) override;
+        void logic() override;
         void render() override;
 };

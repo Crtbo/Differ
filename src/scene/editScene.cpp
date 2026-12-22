@@ -85,7 +85,7 @@ void EditScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     }
 }
 
-void EditScene::logic(bool& running) {
+void EditScene::logic() {
     if (SDL_GetMouseFocus()) {
         if (mPlacing)
             placeTile(mTiles, mCursor, mCamera, mCurrentTileType);

@@ -54,7 +54,7 @@ void MenuScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     }
 }
 
-void MenuScene::logic(bool& running) {
+void MenuScene::logic() {
     mAnim1.loop();
 }
 

@@ -38,7 +38,7 @@ void SettingsScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     }
 }
 
-void SettingsScene::logic(bool& currentScene) {
+void SettingsScene::logic() {
     mFaceAnimation.loop();
 }
 

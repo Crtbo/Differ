@@ -57,7 +57,7 @@ int main() {
         if (gDeltaTime > capDelta)
             gDeltaTime = capDelta;
         
-        currentScene.getScene(sceneIDCurr).logic(running);
+        currentScene.getScene(sceneIDCurr).logic();
         
         SDL_SetRenderDrawColor(gRenderer, 0x00, 0x00, 0x00, 0xFF);
         SDL_RenderClear(gRenderer);

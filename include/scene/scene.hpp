@@ -7,6 +7,6 @@ class Scene {
         virtual void enter() = 0;
         virtual void exit() = 0;
         virtual void handleEvent(SDL_Event&, int&) = 0;
-        virtual void logic(bool&) = 0;
+        virtual void logic() = 0;
         virtual void render() = 0;
 };
