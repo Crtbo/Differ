@@ -26,6 +26,8 @@ class EditScene : public Scene {
     public:
         EditScene();
         ~EditScene();
+        void enter() override;
+        void exit() override;
         bool handleEvent(SDL_Event&, int&) override;
         void logic(bool&) override;
         void render() override;

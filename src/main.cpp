@@ -41,10 +41,12 @@ int main() {
         while (SDL_PollEvent(&event) == true) {
             currentScene.getScene(sceneIDCurr).handleEvent(event, sceneIDCurr);
             if (sceneIDCurr != sceneIDPrev) {
+                currentScene.getScene(sceneIDPrev).exit();
+                currentScene.getScene(sceneIDCurr).enter();
                 sceneIDPrev = sceneIDCurr;
             }
 
-            if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
+            if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE || sceneIDCurr == kExitSceneID)
                 running = false;
         }
 

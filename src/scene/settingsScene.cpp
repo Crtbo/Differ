@@ -16,6 +16,10 @@ SettingsScene::~SettingsScene() {
     varText.str("");
 }
 
+void SettingsScene::enter() {}
+
+void SettingsScene::exit() {}
+
 bool SettingsScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)

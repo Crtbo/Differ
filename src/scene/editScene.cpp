@@ -16,8 +16,6 @@ EditScene::EditScene() {
     mNaked = false;
     setTiles(mTiles, mMapWidth, mMapHeight, path);
     setTiles(mOverlay, mMapWidth, mMapHeight, "");
-    mMainViewport.y = kViewportOffset;
-    mCameraVel = {0, 0};
 }
     
 EditScene::~EditScene() {
@@ -25,7 +23,14 @@ EditScene::~EditScene() {
     saveTiles(mTiles, mMapWidth, "assets/maps/test.map");
     mTiles.clear();
     mOverlay.clear();
+}
 
+void EditScene::enter() {
+    mMainViewport.y = kViewportOffset;
+    mCameraVel = {0, 0};
+}
+
+void EditScene::exit() {
     mMainViewport.y = 0;
     SDL_SetRenderViewport(gRenderer, &mMainViewport);
 }

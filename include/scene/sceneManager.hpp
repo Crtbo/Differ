@@ -4,6 +4,7 @@
 #include "levelScene.hpp"
 #include "menuScene.hpp"
 #include "settingsScene.hpp"
+#include <vector>
 
 class SceneManager {
     private:

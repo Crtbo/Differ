@@ -9,8 +9,6 @@ LevelScene::LevelScene() {
     mMapHeight = 50 * kTileSize;
     mPlayerTexture.loadFromFile("assets/images/player.png");
     mTileTexture.loadFromFile("assets/images/tiles.png");
-    player.setPos(8 * kTileSize, 6 * kTileSize);
-    player.setVel(0, 0);
     player.setBoxSize(mPlayerTexture.getWidth(), mPlayerTexture.getHeight());
     setTiles(mTiles, mMapWidth, mMapHeight, path);
 }
@@ -19,6 +17,13 @@ LevelScene::~LevelScene() {
     SDL_Log("Destroyed Level Scene!");
     mTiles.clear();
 }
+
+void LevelScene::enter() {
+    player.setPos(8 * kTileSize, 6 * kTileSize);
+    player.setVel(0, 0);
+}
+
+void LevelScene::exit() {}
 
 bool LevelScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     player.handleEvent(event);

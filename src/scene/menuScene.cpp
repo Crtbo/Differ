@@ -24,6 +24,10 @@ MenuScene::MenuScene() {
     
 MenuScene::~MenuScene() {SDL_Log("Destroyed Menu Scene!");}
 
+void MenuScene::enter() {}
+
+void MenuScene::exit() {}
+
 bool MenuScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_RETURN || event.key.key == SDLK_Z || event.key.key == SDLK_Y)
