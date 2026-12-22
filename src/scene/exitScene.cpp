@@ -8,9 +8,7 @@ void ExitScene::enter() {}
 
 void ExitScene::exit() {}
 
-bool ExitScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
-    return true;
-}
+void ExitScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {}
 
 void ExitScene::logic(bool& running) {}
 

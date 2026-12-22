@@ -35,7 +35,7 @@ void EditScene::exit() {
     SDL_SetRenderViewport(gRenderer, &mMainViewport);
 }
 
-bool EditScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
+void EditScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     if (event.type == SDL_EVENT_MOUSE_MOTION) {
 		mCursor.x = event.motion.x / gScale; // DIVIDE BY SCREEN SCALE AMOUNT
 		mCursor.y = event.motion.y / gScale - kViewportOffset;
@@ -83,8 +83,6 @@ bool EditScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
         if (event.key.key == SDLK_DOWN || event.key.key == SDLK_S)
             mCameraVel.y -= kSpeed;
     }
-
-    return true;
 }
 
 void EditScene::logic(bool& running) {

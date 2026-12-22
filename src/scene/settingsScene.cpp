@@ -20,7 +20,7 @@ void SettingsScene::enter() {}
 
 void SettingsScene::exit() {}
 
-bool SettingsScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
+void SettingsScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0) {
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
             sceneIDCurr = kMenuSceneID;
@@ -36,8 +36,6 @@ bool SettingsScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
         mTextResoultionTexture.loadFromRenderedText(varText.str().c_str(), textColor, gTitleFont);
         varText.clear();
     }
-
-    return true;
 }
 
 void SettingsScene::logic(bool& currentScene) {

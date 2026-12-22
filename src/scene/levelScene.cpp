@@ -25,14 +25,12 @@ void LevelScene::enter() {
 
 void LevelScene::exit() {}
 
-bool LevelScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
+void LevelScene::handleEvent(SDL_Event& event, int& sceneIDCurr) {
     player.handleEvent(event);
 
     if (event.type == SDL_EVENT_KEY_DOWN && event.key.repeat == 0)
         if (event.key.key == SDLK_BACKSPACE || event.key.key == SDLK_X)
             sceneIDCurr = kMenuSceneID;
-
-    return true;
 }
 
 void LevelScene::logic(bool& running) {
