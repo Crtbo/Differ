@@ -8,11 +8,11 @@
 
 class SceneManager {
     private:
-        EditScene edit; 
-        ExitScene exit; 
-        LevelScene level; 
-        MenuScene menu; 
-        SettingsScene settings;
+        EditScene mEdit; 
+        ExitScene mExit; 
+        LevelScene mLevel; 
+        MenuScene mMenu; 
+        SettingsScene mSettings;
 
     public:
         Scene& getScene(int);

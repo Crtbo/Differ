@@ -4,21 +4,21 @@
 Scene& SceneManager::getScene(int sceneID) {
     switch (sceneID) {
         case kExitSceneID:
-            return exit;
+            return mExit;
             break;
         case kMenuSceneID:
-            return menu;
+            return mMenu;
             break;
         case kLevelSceneID:
-            return level;
+            return mLevel;
             break;
         case kEditSceneID:
-            return edit;
+            return mEdit;
             break;
         case kSettingsSceneID:
-            return settings;
+            return mSettings;
             break;
         default:
-            return exit;
+            return mExit;
     }
 }
