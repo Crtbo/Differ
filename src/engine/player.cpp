@@ -15,8 +15,8 @@ Player::Player() {
     mFlipped = SDL_FLIP_NONE;
 }
 
-void Player::handleEvent(SDL_Event &event) {
-    const bool *keyStates = SDL_GetKeyboardState(nullptr);
+void Player::handleEvent(SDL_Event& event) {
+    const bool* keyStates = SDL_GetKeyboardState(nullptr);
     mModifier = keyStates[SDL_SCANCODE_LSHIFT] ? 2 : 1;
 
     if ((keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_D]) && (keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A]))
@@ -46,7 +46,7 @@ void Player::handleEvent(SDL_Event &event) {
     }
 }
 
-void Player::logic(std::vector <Tile> &tiles) {
+void Player::logic(std::vector <Tile>& tiles) {
     move(tiles);
     jump();
     slide();
@@ -116,7 +116,7 @@ void Player::jump() {
 }
 
 void Player::slide() {
-    const bool *keyStates = SDL_GetKeyboardState(nullptr);
+    const bool* keyStates = SDL_GetKeyboardState(nullptr);
 
     if (mOnWall && (keyStates[SDL_SCANCODE_RIGHT] || keyStates[SDL_SCANCODE_LEFT] || keyStates[SDL_SCANCODE_A] || keyStates[SDL_SCANCODE_D])) {
         mCoyoteTimer = kJumpBuffer;

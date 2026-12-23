@@ -12,7 +12,7 @@ Tile::Tile(int x, int y, int tileType) {
     mType = tileType;
 }
 
-void Tile::render(SDL_FRect &camera, Texture &texture) {
+void Tile::render(SDL_FRect& camera, Texture& texture) {
     if (checkCollision(camera, mBox))
         texture.render(mBox.x - camera.x, mBox.y - camera.y, &gTileClips[mType]);
 }
@@ -29,7 +29,7 @@ void Tile::setType(int type) {
     mType = type;
 }
 
-void setTiles(std::vector <Tile> &tiles, int mapWidth, int mapHeight, std::string path) {
+void setTiles(std::vector <Tile>& tiles, int mapWidth, int mapHeight, std::string path) {
     tiles.clear();
     int x = 0, y = 0;
     int tileType;
@@ -89,7 +89,7 @@ void saveTiles(std::vector <Tile> tiles, int mapWidth, std::string path) {
     map.close();
 }
 
-void placeTile(std::vector <Tile> &tiles, SDL_Point cursor, SDL_FRect camera, int tileType) {
+void placeTile(std::vector <Tile>& tiles, SDL_Point cursor, SDL_FRect camera, int tileType) {
     SDL_FRect box = {cursor.x + camera.x, cursor.y + camera.y, 0, 0};
 
     for (int i = 0; i < tiles.size(); i++)

@@ -7,7 +7,6 @@ const int kScreenFps = 60;
 
 const int kTileSize = 16;
 const int kTotalTileSprites = 14;
-
 const int kTilePlacehold = 0;
 const int kTileAir = 1;
 const int kTileSpecial = 2;

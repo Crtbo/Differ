@@ -5,8 +5,7 @@
 #include "../other/const.hpp"
 #include <vector>
 
-class Player : public Entity
-{
+class Player : public Entity {
     private:
         SDL_FRect mCurrentFrame;
         SDL_FlipMode mFlipped;

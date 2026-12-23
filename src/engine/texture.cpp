@@ -28,7 +28,7 @@ Texture::~Texture() {
 }
 
 bool Texture::loadFromFile(std::string path) {
-    SDL_Surface *loadedSurface = IMG_Load(path.c_str());
+    SDL_Surface* loadedSurface = IMG_Load(path.c_str());
     
     if (loadedSurface == nullptr)
         SDL_Log("Unable to load image %s! SDL_image error: %s\n", path.c_str(), SDL_GetError());
@@ -51,7 +51,7 @@ bool Texture::loadFromFile(std::string path) {
     return mTexture != nullptr;
 }
 
-bool Texture::loadFromRenderedText(std::string textureText, SDL_Color textColor, TTF_Font *font) {
+bool Texture::loadFromRenderedText(std::string textureText, SDL_Color textColor, TTF_Font* font) {
     SDL_Surface* textSurface = TTF_RenderText_Solid(font, textureText.c_str(), textureText.length(), textColor); 
     
     if (textSurface == nullptr)
@@ -71,7 +71,7 @@ bool Texture::loadFromRenderedText(std::string textureText, SDL_Color textColor,
     return mTexture != nullptr;
 }
 
-void Texture::render(float x, float y, SDL_FRect *clip, SDL_FlipMode flipMode) {
+void Texture::render(float x, float y, SDL_FRect* clip, SDL_FlipMode flipMode) {
     SDL_FRect dstRect = {x, y, (float)mWidth, (float)mHeight};
     
     if (clip != nullptr) {

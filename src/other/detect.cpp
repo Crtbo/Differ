@@ -16,7 +16,7 @@ bool checkCollision(SDL_FRect a, SDL_FRect b)
     return true;
 }
 
-int checkSurface(SDL_FRect box, std::vector <Tile> &tiles)
+int checkSurface(SDL_FRect box, std::vector<Tile>& tiles)
 {
     for (int i = 0; i < tiles.size(); i++)
         if (tiles[i].getType() >= kTileSpecial && tiles[i].getType() < kTileRob1)

@@ -3,10 +3,10 @@
 #include <SDL3_ttf/SDL_ttf.h>
 #include "../scene/scene.hpp"
 
-extern SDL_Window *gWindow;
-extern SDL_Renderer *gRenderer;
-extern TTF_Font *gMainFont;
-extern TTF_Font *gTitleFont;
+extern SDL_Window* gWindow;
+extern SDL_Renderer* gRenderer;
+extern TTF_Font* gMainFont;
+extern TTF_Font* gTitleFont;
 extern SDL_FRect gTileClips[];
 
 extern int gScale;
